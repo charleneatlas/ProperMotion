@@ -5,11 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proper Motion | Interactive Experiences That Make Science Tangible</title>
-  <meta name="description" content="Proper Motion is a science experience studio. We turn complex ideas, data, and discoveries into interactive experiences audiences can understand, feel, and take part in, both for the science communication leaders who hire us and as original work of our own. Particular depth in astronomy and space science.">
+  <meta name="description" content="Proper Motion is a science experience studio for ambitious science communicators, specializing in astronomy and space science. We help you imagine new possibilities for your science and turn them into interactive experiences your audiences can understand, feel, and take part in.">
   <meta name="theme-color" content="#05070e">
   <link rel="icon" href="favicon.png" type="image/png">
   <meta property="og:title" content="Proper Motion | Interactive Experiences That Make Science Tangible">
-  <meta property="og:description" content="Make your science tangible. Proper Motion turns complex ideas, data, and discoveries into interactive experiences audiences can understand, feel, and take part in.">
+  <meta property="og:description" content="Make your science tangible. Proper Motion helps ambitious science communicators imagine new possibilities for their science and turn them into interactive experiences audiences can understand, feel, and take part in. Specializing in astronomy and space science.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://propermotion.co/">
   <meta name="twitter:card" content="summary_large_image">
@@ -718,6 +718,148 @@
       border-radius: 100px;
     }
 
+    /* ── TESTIMONIAL ──
+       One featured quote. The portrait sits in a quiet orbital ring so it
+       belongs to the same visual language as the hero and the work panels. */
+    .testimonial-band { padding-top: 7rem; padding-bottom: 7.5rem; }
+
+    .testimonial {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 4.5rem;
+      align-items: start;
+      margin-top: 2.25rem;
+    }
+
+    .testimonial-portrait {
+      position: relative;
+      width: 220px;
+      aspect-ratio: 1;
+      margin-top: 0.5rem;
+    }
+
+    .testimonial-portrait::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid rgba(90,156,174,0.28);
+      pointer-events: none;
+    }
+
+    .testimonial-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.5);
+    }
+
+    /* Portrait plus its photo credit. The credit stays with the image, apart
+       from the approved attribution block. */
+    .testimonial-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .testimonial-photo-credit {
+      margin-top: 1.625rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .testimonial-body {
+      position: relative;
+      max-width: 62ch;
+    }
+
+    .testimonial-quote p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.15rem, 1.65vw, 1.4rem);
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      /* Hang the opening quote mark into the margin so the text block stays
+         flush on the left edge. */
+      text-indent: -0.42em;
+    }
+
+    .testimonial-cite {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .testimonial-name {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    /* The short rule stands in for the attribution dash. */
+    .testimonial-name::before {
+      content: '';
+      display: inline-block;
+      width: 18px; height: 1px;
+      background: var(--accent);
+      flex: none;
+    }
+
+    .testimonial-name a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(90,156,174,0.5);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .testimonial-name a:hover { color: #83b7c6; border-bottom-color: #83b7c6; }
+
+    .testimonial-role {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--muted);
+      padding-left: calc(18px + 0.625rem);
+    }
+
+    .testimonial-disclaimer {
+      margin-top: 1.25rem;
+      font-size: 0.875rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: #a3adc2;
+      padding-left: calc(18px + 0.625rem);
+    }
+
+    @media (max-width: 960px) {
+      .testimonial-band { padding-top: 5.5rem; padding-bottom: 6rem; }
+      .testimonial { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 1.5rem; }
+      .testimonial-portrait { width: 132px; margin: 0.875rem 0 0 0.875rem; }
+      .testimonial-portrait::before { inset: -10px; }
+      .testimonial-media { align-items: flex-start; }
+      .testimonial-photo-credit { margin-top: 1.375rem; text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .testimonial-band { padding-top: 4.5rem; padding-bottom: 5rem; }
+      .testimonial-portrait { width: 112px; }
+      .testimonial-quote p { font-size: 1.0625rem; line-height: 1.7; }
+      .testimonial-role,
+      .testimonial-disclaimer { padding-left: 0; }
+    }
+
     /* ── ABOUT ── */
     .about-grid {
       display: grid;
@@ -1048,9 +1190,9 @@
   <div class="hero" id="top">
     <div class="hero-grid">
       <div class="hero-inner">
-        <p class="hero-eyebrow">For Science Communication Leaders</p>
+        <p class="hero-eyebrow">For Ambitious Science Communicators</p>
         <h1>Make your science <span class="accent-word">tangible</span>.</h1>
-        <p class="hero-sub">You have complex ideas, data, and discoveries to communicate. We turn them into interactive experiences your audiences can understand, feel, and take part in.</p>
+        <p class="hero-sub">You have complex ideas, data, and discoveries to communicate. We help you imagine new possibilities for your science and turn them into interactive experiences your audiences can understand, feel, and take part in.</p>
         <p class="hero-note">Specializing in <strong>astronomy and space science</strong>, using emerging technologies to let people experience what they cannot otherwise see, hear, or touch.</p>
         <div class="hero-ctas">
           <a href="#selected-work" class="btn btn-primary">See Selected Work</a>
@@ -1144,19 +1286,20 @@
       <div class="work-grid">
 
         <!-- 1 - Unreleased Space Science Experience -->
-        <!-- Deliberately low-disclosure: collaborator and institutions only, no
-             medium, subject, or interaction detail while the work is unreleased.
-             The artwork is served from a neutral path on purpose. The original
-             copy still lives at images/Projects/SpatialSound/, but that folder
-             name would ship in the page source and give the medium away. -->
+        <!-- Deliberately low-disclosure: collaborator only, no
+             medium, subject, or interaction detail while the work is unreleased,
+             and no wording that reads as an institutional endorsement.
+             The background is original abstract art (a polar chart, orbits, and
+             a particle field), served from a neutral path on purpose. It is
+             decorative, so it carries an empty alt. -->
         <div class="work-panel work-panel--7 reveal">
-          <img src="images/Projects/Unreleased/chandra-observatory.jpg" alt="Artist's illustration of NASA's Chandra X-ray Observatory in orbit against a starfield." class="work-panel-img" loading="lazy" decoding="async">
+          <img src="images/Projects/Unreleased/abstract-field.svg" alt="" class="work-panel-img" loading="lazy" decoding="async">
           <div class="work-panel-scrim" aria-hidden="true"></div>
           <div class="work-panel-badge">Active Project</div>
           <div class="work-panel-overlay">
             <div class="work-eyebrow">Astronomy &middot; Space Science &middot; R&amp;D</div>
             <h3>Unreleased Space Science Experience</h3>
-            <p class="work-meta">Developed with <a class="text-link" href="https://kimarcand.com" target="_blank" rel="noopener noreferrer">Dr. Kimberly Arcand</a> of the Smithsonian Astrophysical Observatory and NASA's Chandra X-ray Observatory, exploring Chandra data in novel ways.</p>
+            <p class="work-meta">An ongoing collaboration with <a class="text-link" href="https://www.kimarcand.com/" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">Dr. Kimberly K. Arcand</a> exploring astronomical data in novel ways.</p>
             <div class="work-foot">
               <span class="work-rel">Client Project</span>
               <span class="work-role">R&amp;D Co-Development</span>
@@ -1244,11 +1387,39 @@
              assets stay in /images and /videos.
 
              Nothing was retired in this pass: both previously published entries
-             (the Chandra collaboration and Parallel) are still live above. This
+             (the unreleased collaboration and Parallel) are still live above. This
              block is the agreed home for any future retirement.
         ================================================================= -->
 
       </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <!-- A single featured quote, not a carousel. The quote, attribution, and
+       disclaimer are approved wording: keep them verbatim, unshortened. No
+       institutional logos here, so nothing reads as an endorsement. -->
+  <section id="testimonial" class="section-band section-dark-alt testimonial-band" aria-labelledby="testimonial-label">
+    <div class="section-inner">
+      <div class="section-label reveal" id="testimonial-label">Client Perspective</div>
+      <figure class="testimonial reveal">
+        <div class="testimonial-media">
+          <div class="testimonial-portrait">
+            <img src="images/Testimonials/kimberly-arcand-headshot.jpg" alt="Portrait of Dr. Kimberly K. Arcand, smiling, with shoulder-length blonde hair and a dark blue blouse." width="480" height="480" loading="lazy" decoding="async">
+          </div>
+          <p class="testimonial-photo-credit">Photo by Brittanny Taylor</p>
+        </div>
+        <div class="testimonial-body">
+          <blockquote class="testimonial-quote">
+            <p>&ldquo;Charlene brings a unique perspective, tremendous creativity, and deep technical expertise to our collaboration. She helps us imagine new possibilities for scientific data and explore ways of creating experiences that people can connect with and find meaning in. She&rsquo;s exceptionally good at bringing structure to exploratory work while keeping the creative process alive. Our collaboration has been intellectually rewarding, creatively stimulating, and genuinely fun. It&rsquo;s exciting to see the ideas emerging from our work together.&rdquo;</p>
+          </blockquote>
+          <figcaption class="testimonial-cite">
+            <span class="testimonial-name"><a href="https://www.kimarcand.com/" target="_blank" rel="noopener noreferrer">Dr. Kimberly K. Arcand</a></span>
+            <span class="testimonial-role">Scientist specializing in NASA data visualization, sonification, &amp; emerging technologies</span>
+            <span class="testimonial-disclaimer">*Testimonial provided in a personal capacity; no institutional endorsement is implied.</span>
+          </figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
